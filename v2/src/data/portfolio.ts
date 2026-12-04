@@ -148,53 +148,6 @@ export const featuredProjects: Project[] = [
         },
     },
     {
-        title: "EstabWeb",
-        relatedProject: "jpmorada.photography",
-        imageCaptions: [
-            "EstabWeb’s managed website service for small businesses.",
-            "The website dashboard lists sites and their publication status.",
-            "A law firm template open in the site editor.",
-        ],
-        logo: "/assets/project-logos/estabweb.webp",
-        subtitle: "Managed website builder for small businesses",
-        period: "2026 — Present",
-        category: "SaaS",
-        description: "A business redeems a template code, edits a draft, and submits changes for approval. The approved site appears on its subdomain or custom domain.",
-        keyFeatures: [
-            "Template-code onboarding and a visual site editor",
-            "Draft review and publishing from the admin dashboard",
-            "Lead tracking and session-based analytics",
-            "PayMongo payments and Gemini-assisted editing",
-        ],
-        tech: ["Next.js", "React", "Supabase", "PostgreSQL", "PayMongo", "Gemini", "Vercel"],
-        responsibilities: ["Founded EstabWeb and developed the editor, onboarding, billing, and domain workflows."],
-        link: "https://www.estabweb.com",
-        repository: "https://github.com/danrave1234/EstabWeb",
-        images: ["/assets/estabweb1.webp", "/assets/estabweb2.png", "/assets/estabweb3.webp"],
-        architecture: {
-            title: "Multi-tenant publishing",
-            description: "The Next.js app serves the admin, client, and public sites. Supabase stores each tenant’s draft and published configuration. Approval promotes the draft, and domain routing selects the published site.",
-            components: [
-                {
-                    name: "Application",
-                    type: "Next.js App Router",
-                    details: "Editor, API routes and tenant websites",
-                },
-                {
-                    name: "Data",
-                    type: "Supabase",
-                    details: "Authentication, PostgreSQL and storage",
-                },
-                {
-                    name: "Billing",
-                    type: "PayMongo",
-                    details: "Plan payments",
-                },
-            ],
-            flow: "The Next.js app serves the admin, client, and public sites. Supabase stores each tenant’s draft and published configuration. Approval promotes the draft, and domain routing selects the published site.",
-        },
-    },
-    {
         title: "StudyBoost",
         relatedProject: "Qualitidex",
         imageCaptions: [
@@ -370,8 +323,8 @@ export const featuredProjects: Project[] = [
         },
     },
     {
-        title: "jpmorada.photography",
-        relatedProject: "EstabWeb",
+        title: "JP Morada Photography",
+        relatedProject: "PayTsek",
         imageCaptions: [
             "John Philip Morada’s portfolio opens with a wildlife photograph.",
             "The photographer’s profile and field portrait.",
@@ -409,12 +362,12 @@ export const featuredProjects: Project[] = [
             "Deployment & hosting",
             "Client consultation",
         ],
-        link: null,
+        link: "https://kuyajp-portfolio.web.app/gallery",
         repository: "https://github.com/danrave1234/KuyaJPPortfolio/tree/master",
         images: ["/assets/jpmorada1.webp", "/assets/jpmorada2.webp", "/assets/jpmorada3.webp", "/assets/jpmorada4.webp", "/assets/jpmorada5.webp", "/assets/jpmorada6.webp"],
         problemSolved: "Photographers need a professional online portfolio to showcase their work and manage client galleries, but building custom websites is expensive and time-consuming. This platform provides a fast, optimized solution for displaying high-resolution photography with client-specific gallery access and seamless image delivery.",
         architecture: {
-            title: "jpmorada.photography Architecture",
+            title: "Photography gallery architecture",
             description: "Serverless architecture built on Firebase platform. Next.js frontend is hosted on Firebase Hosting with global CDN, images are stored and served from Firebase Storage, and backend logic is handled by Firebase Functions.",
             components: [
                 { name: "Frontend", type: "React", details: "Responsive portfolio interface" },
@@ -422,7 +375,6 @@ export const featuredProjects: Project[] = [
                 { name: "Storage", type: "Firebase Storage", details: "Image galleries & assets" },
                 { name: "Functions", type: "Firebase Functions", details: "Backend logic & API" },
                 { name: "CDN", type: "Firebase CDN", details: "Global content delivery" },
-                { name: "Domain", type: "Custom Domain", details: "jpmorada.photography" },
             ],
             flow: "Next.js frontend is deployed to Firebase Hosting which provides global CDN distribution. High-resolution photography images are stored in Firebase Storage and served via optimized URLs. Firebase Functions handle backend operations like contact form submissions and gallery access control. All services are integrated within the Firebase ecosystem for seamless performance and scalability.",
         },
@@ -638,7 +590,57 @@ export const moreProjects: Project[] = [
     },
 ];
 
-export const projects = [...featuredProjects, ...moreProjects];
+const archivedProjects: Project[] = [
+    {
+        title: "EstabWeb",
+        relatedProject: "PayTsek",
+        imageCaptions: [
+            "EstabWeb’s managed website service for small businesses.",
+            "The website dashboard lists sites and their publication status.",
+            "A law firm template open in the site editor.",
+        ],
+        logo: "/assets/project-logos/estabweb.webp",
+        subtitle: "Managed website builder for small businesses",
+        period: "2026",
+        category: "Archived project",
+        description: "A business redeems a template code, edits a draft, and submits changes for approval. The approved site appears on its subdomain or custom domain.",
+        keyFeatures: [
+            "Template-code onboarding and a visual site editor",
+            "Draft review and publishing from the admin dashboard",
+            "Lead tracking and session-based analytics",
+            "PayMongo payments and Gemini-assisted editing",
+        ],
+        tech: ["Next.js", "React", "Supabase", "PostgreSQL", "PayMongo", "Gemini", "Vercel"],
+        responsibilities: ["Founded EstabWeb and developed the editor, onboarding, billing, and domain workflows."],
+        link: null,
+        repository: "https://github.com/danrave1234/EstabWeb",
+        images: ["/assets/estabweb1.webp", "/assets/estabweb2.png", "/assets/estabweb3.webp"],
+        architecture: {
+            title: "Multi-tenant publishing",
+            description: "The Next.js app serves the admin, client, and public sites. Supabase stores each tenant’s draft and published configuration. Approval promotes the draft, and domain routing selects the published site.",
+            components: [
+                {
+                    name: "Application",
+                    type: "Next.js App Router",
+                    details: "Editor, API routes and tenant websites",
+                },
+                {
+                    name: "Data",
+                    type: "Supabase",
+                    details: "Authentication, PostgreSQL and storage",
+                },
+                {
+                    name: "Billing",
+                    type: "PayMongo",
+                    details: "Plan payments",
+                },
+            ],
+            flow: "The Next.js app serves the admin, client, and public sites. Supabase stores each tenant’s draft and published configuration. Approval promotes the draft, and domain routing selects the published site.",
+        },
+    },
+];
+
+export const projects = [...featuredProjects, ...moreProjects, ...archivedProjects];
 
 export const achievements: Achievement[] = [
     {
@@ -715,7 +717,7 @@ export const capabilities: Capability[] = [
     },
     {
         title: "Databases & Backend Services",
-        description: "EstabWeb stores draft and published sites in Supabase. The photography portfolio uses Firebase Hosting and Storage for its galleries. I also use Redis for caching.",
+        description: "PayTsek uses PostgreSQL to store QR payment records and match them with notifications from a seller’s phone. I also use Firebase for client galleries and Redis for caching.",
         tools: [
             { name: "Supabase", image: "/assets/skills/supabase.webp" },
             { name: "Firebase", image: "/assets/firebase.png" },
@@ -805,7 +807,7 @@ export const testimonials: Testimonial[] = [
     {
         name: "John Philip Morada",
         role: "Founder",
-        company: "jpmorada.photography",
+        company: "JP Morada Photography",
         quote: "Danrave turned my portfolio vision into a polished site that loads fast and works flawlessly for my clients. He iterated quickly on feedback and treated the launch like it was his own brand.",
         relationship: "Client project delivery",
     },

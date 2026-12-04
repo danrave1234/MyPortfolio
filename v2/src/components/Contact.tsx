@@ -13,7 +13,7 @@ export function Contact() {
         <Section id="contact" className="contact-section">
             <h2 className="text-heading">Get in touch</h2>
             <p className="text-body mt-4 max-w-lg text-muted">
-                For full-time roles, freelance projects, or collaborations, email me at
+                Have a freelance project in mind? Send me the scope and deadline at
             </p>
             <a href={`mailto:${contactEmail}`} className="contact-email">
                 {contactEmail} <ArrowUpRight aria-hidden className="h-6 w-6 shrink-0" />

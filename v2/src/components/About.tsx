@@ -2,6 +2,7 @@ import { Section, SectionHeader } from "@/components/ui/Section";
 import { testimonials } from "@/data/portfolio";
 import { hayahai } from "@/lib/site";
 import { AdaptiveDetails } from "@/components/ui/AdaptiveDetails";
+import Link from "next/link";
 
 export function About() {
     return (
@@ -20,16 +21,12 @@ export function About() {
                         and the tools port staff use to issue tickets.
                     </p>
                     <p>
-                        I also founded{" "}
-                        <a
-                            href="https://estabweb.com"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
-                        >
-                            EstabWeb
-                        </a>
-                        , where small businesses edit and publish a managed website on their own domain.
+                        At Moodle HQ, I fix bugs in Moodle core and write regression tests.
+                        My current projects include{" "}
+                        <Link href="/work/daanvia" className="text-accent underline underline-offset-4">Daanvia</Link>,
+                        an offline motorcycle navigation app, and{" "}
+                        <Link href="/work/paytsek" className="text-accent underline underline-offset-4">PayTsek</Link>,
+                        which helps sellers match QR payment screenshots with payment notifications.
                     </p>
                 </div>
 

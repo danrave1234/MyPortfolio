@@ -1,18 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { VisitRecorder } from "@/components/VisitRecorder";
-import { siteDescription, siteTitle, siteUrl } from "@/lib/site";
+import { shareImage } from "@/lib/seo";
+import { siteDescription, siteName, siteTitle, siteUrl } from "@/lib/site";
 import { canRecord } from "@/lib/stats";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-  display: "swap",
-});
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   preload: false,
@@ -41,21 +37,14 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: siteTitle,
   description: siteDescription,
-  authors: [{ name: "Danrave C. Keh" }],
-  applicationName: "Danrave C. Keh Portfolio",
+  authors: [{ name: siteName, url: siteUrl }],
+  applicationName: siteName,
   openGraph: {
     title: siteTitle,
     description: siteDescription,
     url: "/",
-    siteName: "Danrave C. Keh Portfolio",
-    images: [
-      {
-        url: "/assets/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Danrave C. Keh — Full Stack & Cloud Developer",
-      },
-    ],
+    siteName,
+    images: [shareImage],
     locale: "en_PH",
     type: "website",
   },
@@ -63,7 +52,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteTitle,
     description: siteDescription,
-    images: [{ url: "/assets/og-image.png", alt: siteTitle }],
+    images: [shareImage],
   },
 };
 
@@ -76,7 +65,7 @@ export default function RootLayout({
     <html lang="en">
       <body
         id="top"
-        className={`${manrope.variable} ${geistMono.variable} ${instrumentSerif.variable} antialiased bg-background text-foreground`}
+        className={`${geistMono.variable} ${instrumentSerif.variable} antialiased bg-background text-foreground`}
       >
         <a
           href="#main"

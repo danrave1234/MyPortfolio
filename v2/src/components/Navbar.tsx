@@ -79,9 +79,10 @@ export function Navbar() {
         };
     }, [pathname]);
 
+    const parentSection = pathname.startsWith("/work") ? "projects" : pathname.startsWith("/services/") ? "services" : undefined;
     const sectionLinks = sections.map(({ id, label }) => (
         <a key={id} href={`/#${id}`} className="site-nav-link"
-            aria-current={(pathname.startsWith("/work/") ? id === "projects" : pathname === "/" && activeSection === id) ? "location" : undefined}
+            aria-current={(pathname === "/" ? activeSection === id : id === parentSection) ? "location" : undefined}
         >
             {label}
         </a>

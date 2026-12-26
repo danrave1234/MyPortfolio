@@ -1,20 +1,31 @@
-import { contactEmail, hayahai, siteDescription, siteUrl } from "@/lib/site";
+import { JsonLd } from "@/components/JsonLd";
+import { contactEmail, hayahai, siteDescription, siteName, siteUrl } from "@/lib/site";
 
 export function StructuredData() {
+    const website = {
+        "@type": "WebSite",
+        "@id": siteUrl + "/#website",
+        url: siteUrl + "/",
+        name: siteName,
+        alternateName: "Danrave Keh",
+        description: siteDescription,
+        inLanguage: "en",
+        publisher: { "@id": siteUrl + "/#person" },
+    };
     const profile = {
-        "@context": "https://schema.org",
         "@type": "ProfilePage",
         "@id": siteUrl + "/#profile",
         url: siteUrl + "/",
         description: siteDescription,
+        isPartOf: { "@id": siteUrl + "/#website" },
         mainEntity: {
             "@type": "Person",
             "@id": siteUrl + "/#person",
-            name: "Danrave C. Keh",
+            name: siteName,
             alternateName: "Danrave Keh",
             url: siteUrl + "/",
             image: siteUrl + "/assets/danrave-headshot.webp",
-            jobTitle: "Full Stack & Cloud Developer",
+            jobTitle: "Full-Stack Software Developer",
             email: contactEmail,
             address: {
                 "@type": "PostalAddress",
@@ -64,11 +75,5 @@ export function StructuredData() {
         },
     };
 
-    return (
-        <script
-            type="application/ld+json"
-            // The payload is a local literal, not user input.
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(profile).replaceAll("<", "\\u003c") }}
-        />
-    );
+    return <JsonLd data={{ "@graph": [website, profile] }} />;
 }

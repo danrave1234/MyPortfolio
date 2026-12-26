@@ -24,7 +24,6 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
-  --font-sans: var(--font-manrope);
   --font-mono: var(--font-geist-mono);
 }
 
@@ -37,7 +36,6 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), system-ui, sans-serif;
   overflow-wrap: anywhere;
   min-height: 100vh;
   min-height: 100svh;
@@ -312,7 +310,7 @@ span.disclosure-label { color: var(--accent-ink); font-size: 0.875rem; }
   margin-top: 1.5rem;
 }
 
-.role-outcomes:has(> :nth-child(4):last-child) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+.role-outcomes:has(> :nth-child(4):last-child), .service-section .role-outcomes { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
 .disclosure-body .role-outcomes { margin-top: 0.25rem; }
 
 .service-row {
@@ -321,6 +319,21 @@ span.disclosure-label { color: var(--accent-ink); font-size: 0.875rem; }
   padding-block: 1.1rem;
   border-top: 1px solid var(--line);
 }
+
+.service-link { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 0.2em; }
+.service-link:hover { text-decoration-color: currentColor; }
+
+.service-section { margin-top: clamp(2.25rem, 5vw, 4rem); padding-top: clamp(1.25rem, 2.5vw, 2rem); border-top: 1px solid var(--line-strong); }
+.service-heading, .project-row-title { font-family: var(--font-instrument-serif), Georgia, serif; line-height: 1.05; }
+.service-heading { font-size: clamp(1.9rem, 1.5rem + 1.5vw, 2.75rem); }
+
+.breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; color: var(--ink-muted); font-size: 0.875rem; }
+.breadcrumbs li + li::before { margin-inline: 0.6rem; color: var(--ink-dim); content: "/"; content: "/" / ""; }
+
+.project-row { display: grid; gap: 1rem 2rem; padding-block: 1.5rem; border-top: 1px solid var(--line); }
+.project-row-image { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--line); background: var(--surface-hi); }
+.project-row-title { font-size: clamp(1.7rem, 1.4rem + 1vw, 2.25rem); }
+.project-row-title a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
 
 .stats-bar { height: 0.75rem; border-radius: 0 4px 4px 0; background: var(--accent); }
 
@@ -427,6 +440,7 @@ span.disclosure-label { color: var(--accent-ink); font-size: 0.875rem; }
 @media (min-width: 48rem) {
   .role-entry { grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); }
   .service-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr); align-items: baseline; }
+  .project-row { grid-template-columns: 18rem minmax(0, 1fr); align-items: start; }
   .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   .work-entry-lead {

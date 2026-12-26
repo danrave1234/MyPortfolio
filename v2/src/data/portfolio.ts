@@ -931,6 +931,7 @@ export const services: Service[] = [
     },
     {
         need: "Invoices and payment records",
+        href: "/services/invoicing-and-payment-tools",
         detail: "Quotations, receipts, and a record of who has paid, including QR payments.",
         examples: [
             { label: "Billis", href: "/work/billis" },
@@ -939,6 +940,7 @@ export const services: Service[] = [
     },
     {
         need: "Websites and online shops",
+        href: "/services/websites",
         detail: "Places where customers can browse photos or products and get in touch.",
         examples: [
             { label: "JP Morada Photography", href: "/work/jp-morada-photography" },
@@ -947,6 +949,7 @@ export const services: Service[] = [
     },
     {
         need: "Phone and computer apps",
+        href: "/services/android-and-windows-apps",
         detail: "Apps for Android and Windows, including one that works without internet.",
         examples: [
             { label: "Daanvia", href: "/work/daanvia" },

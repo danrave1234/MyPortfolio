@@ -1,0 +1,87 @@
+import type { ServicePage } from "@/types";
+
+export const servicePages: ServicePage[] = [
+    {
+        slug: "websites",
+        label: "Websites",
+        title: "Website Developer in Cebu for Small Businesses",
+        description: "I build websites and online shops for small businesses, from Cebu City. See a photographer’s portfolio and a local shop marketplace I’ve worked on.",
+        heading: "Websites and online shops for small businesses",
+        intro: "I’m a web developer in Cebu City. I build websites that show what a business offers and make it easy for customers to get in touch or place an order. I also work remotely, so you don’t have to be in Cebu.",
+        features: [
+            { title: "Photos that load quickly", detail: "Large photos are made smaller for each screen, so visitors don’t have to wait for them." },
+            { title: "Products and orders", detail: "List products with prices, and let customers order from the site." },
+            { title: "Private pages for clients", detail: "Give each client a gallery that other visitors can’t open." },
+            { title: "Ways to reach you", detail: "A contact form, and a map that shows where your shop is." },
+            { title: "Pages you can update", detail: "Change your own products, prices and business details without a developer." },
+            { title: "Setup and launch", detail: "I connect your web address, set up the hosting and put the site online." },
+        ],
+        work: [
+            { project: "JP Morada Photography", detail: "A wildlife photographer needed one place for public collections and private client galleries. I built the site, set up its hosting and launched it." },
+            { project: "LocalsLocal Market", detail: "Shoppers find nearby shops on a map and place orders, and shop owners keep their own products and prices up to date. I worked on the server, sign-in and releases." },
+            { project: "EstabWeb", detail: "A tool that lets a small business start from a template, edit its own website and send changes for approval. I founded and built it. It’s now archived." },
+        ],
+        testimonial: "John Philip Morada",
+        questions: [
+            "What your business does and who your customers are",
+            "What people should be able to do on the site, such as message you, order or book",
+            "Whether you already have a website, a web address, photos or text",
+            "When you need it",
+        ],
+    },
+    {
+        slug: "invoicing-and-payment-tools",
+        label: "Invoicing and payment tools",
+        title: "Custom Invoicing & Payment Tools, Philippines",
+        description: "I build tools that make quotations, invoices and receipts, and record who has paid. See Billis and PayTsek, two I made for Philippine sellers.",
+        heading: "Invoicing, receipt and payment tools",
+        intro: "I build tools that replace the spreadsheet, the Word file and the screenshots in a chat. They make the documents you send to customers and keep a record of what has been paid.",
+        features: [
+            { title: "Quotations, invoices and receipts", detail: "Enter the items, check the preview, and send the document as a PDF." },
+            { title: "Receipt printing", detail: "Print on 58 mm or 80 mm thermal rolls as well as A4 paper." },
+            { title: "Paid and unpaid", detail: "See which invoices are sent, partly paid, paid or overdue." },
+            { title: "QR codes for payment", detail: "Put a GCash, Maya or bank transfer QR code on the document." },
+            { title: "Payment screenshots", detail: "Save each customer’s proof of payment and compare it with the payment notifications on your phone." },
+            { title: "Tax lines", detail: "Show 12% VAT and withholding tax, or use a simple layout without tax." },
+        ],
+        note: "These tools prepare documents and keep records. Billis is not a BIR-accredited POS or electronic invoicing system, and each business stays responsible for its own BIR registration and compliance.",
+        work: [
+            { project: "Billis", detail: "Made for freelancers and small shops that send quotations, invoices and receipts and want to see who has paid. I designed and built all of it." },
+            { project: "PayTsek", detail: "A cashier scans a payment screenshot, and the app compares it with the payment notifications on the seller’s Android phone. It’s in public beta." },
+        ],
+        questions: [
+            "Which documents you send now, and what you make them with",
+            "How customers pay you: cash, GCash, Maya or bank transfer",
+            "How many people will use it",
+            "Whether it has to work with a printer or another program you already use",
+        ],
+    },
+    {
+        slug: "android-and-windows-apps",
+        label: "Android and Windows apps",
+        title: "Android & Windows App Developer in Cebu",
+        description: "I build Android and Windows apps, including an offline motorcycle map, a QR payment recorder and a desktop assistant. Based in Cebu City.",
+        heading: "Android and Windows apps",
+        intro: "I build apps for Android phones and Windows computers. An app makes sense when you need the camera or notifications, or have to keep working without internet. For most other needs, a website is simpler.",
+        features: [
+            { title: "Works without internet", detail: "Keep maps or records on the phone, so the app still works when the signal is gone." },
+            { title: "Uses the camera", detail: "Read the amount and other details from a receipt or a payment screenshot." },
+            { title: "Maps and voice directions", detail: "Plan a route on the phone and hear each turn." },
+            { title: "Connects to other devices", detail: "Send what’s on the phone to another screen, such as a motorcycle dashboard." },
+            { title: "Stays beside your work", detail: "A Windows app that opens from the edge of the screen, next to the program you’re using." },
+            { title: "AI you can check", detail: "See and cover private details before anything is sent, and approve an action before it runs." },
+        ],
+        work: [
+            { project: "Daanvia", detail: "Riders download a map of an area in the Philippines, plan a route without internet and see the turns on the motorcycle’s dashboard." },
+            { project: "PayTsek", detail: "The Android app reads payment screenshots on the phone and keeps a searchable record of them." },
+            { project: "Ledge AI Widget", detail: "A Windows assistant that opens from the edge of the screen and answers questions about the window you’re working in." },
+            { project: "Vide IDE", detail: "A Windows app for checking what changed in a project after an AI writes code." },
+        ],
+        questions: [
+            "What the app should help someone do",
+            "Whether it’s for Android, Windows or both",
+            "Whether it has to work without internet",
+            "Whether it has to connect to a device or a program you already use",
+        ],
+    },
+];

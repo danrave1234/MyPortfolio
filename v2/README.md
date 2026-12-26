@@ -35,6 +35,16 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 
+## Pages
+
+| Address | Content comes from |
+| --- | --- |
+| `/` | `src/data/portfolio.ts` |
+| `/work` and `/work/[slug]` | the projects in `src/data/portfolio.ts` |
+| `/services/[slug]` | `src/data/service-pages.ts` |
+
+A new project or service gets its own page, a link from `/work` or the footer, a sitemap entry and search tags automatically. Describe only features that exist in the projects a service page links to.
+
 ## Visitor stats
 
 The site records its own visits: pages opened, how long each section was on screen, and what was clicked. The results are on `/stats`, behind a password.

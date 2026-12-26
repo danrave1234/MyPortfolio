@@ -91,7 +91,26 @@ export interface ExperienceRole {
 export interface Service {
     need: string;
     detail: string;
+    /** The page that describes this service, when there is one. */
+    href?: string;
     examples: ProofLink[];
+}
+
+export interface ServicePage {
+    slug: string;
+    /** Short name for breadcrumbs and links. */
+    label: string;
+    title: string;
+    description: string;
+    heading: string;
+    intro: string;
+    /** Only things that exist in the projects listed under `work`. */
+    features: { title: string; detail: string }[];
+    note?: string;
+    work: { project: string; detail: string }[];
+    /** Name of the person in `testimonials` to quote. */
+    testimonial?: string;
+    questions: string[];
 }
 
 export interface Certification {

@@ -1,7 +1,8 @@
 export const siteUrl = "https://www.danravekeh.com";
-export const siteTitle = "Danrave C. Keh | Full-Stack & Cloud Developer in Cebu";
+export const siteName = "Danrave C. Keh";
+export const siteTitle = "Danrave C. Keh | Software & Web Developer in Cebu";
 export const hayahai = { name: "Hayahai Solutions", url: "https://www.hayahai.com/" };
-export const siteDescription = "Full-stack developer in Cebu City working on ferry bookings, the Moodle platform, and tools for Philippine businesses. Explore my work or email me about a project.";
+export const siteDescription = "Full-stack software developer in Cebu City. I build websites, invoicing tools and apps for businesses, and work on Moodle and a ferry booking website.";
 export const moodle = { name: "Moodle HQ", url: "https://moodle.com/" };
 export const contactEmail = "danravekeh123@gmail.com";
 export const messengerUrl = "https://m.me/ez.danrave";

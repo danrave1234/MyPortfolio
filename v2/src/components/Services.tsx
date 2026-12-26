@@ -12,9 +12,11 @@ export function Services() {
                 lead="I take freelance projects. Each one below links to something similar I’ve worked on."
             />
             <ul className="border-b border-line">
-                {services.map(({ need, detail, examples }) => (
+                {services.map(({ need, detail, href, examples }) => (
                     <li key={need} className="service-row">
-                        <h3 className="text-lg font-bold leading-snug text-foreground">{need}</h3>
+                        <h3 className="text-lg font-bold leading-snug text-foreground">
+                            {href ? <Link href={href} className="service-link">{need}</Link> : need}
+                        </h3>
                         <p className="text-muted">{detail}</p>
                         <p className="flex flex-wrap gap-x-5">
                             {examples.map(({ label, href }) => (

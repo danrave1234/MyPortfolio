@@ -8,6 +8,7 @@ import { projectSlug } from "@/lib/site";
 import { featuredProjects, moreProjects } from "@/data/portfolio";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import type { Project } from "@/types";
 
@@ -23,8 +24,6 @@ function ProjectCard({ project, lead = false, onOpen }: {
                     src={project.images[0]}
                     alt={project.imageCaptions?.[0] ?? `${project.title} project preview`}
                     fill
-                    loading={lead ? "eager" : "lazy"}
-                    fetchPriority={lead ? "high" : undefined}
                     sizes={lead
                         ? "(min-width: 768px) 60vw, 100vw"
                         : "(min-width: 1280px) 560px, (min-width: 768px) 50vw, 22vw"}
@@ -83,6 +82,7 @@ export function Projects() {
                     ))}
                 </div>
             </details>
+            <Link href="/work" className="editorial-link mt-3">See every project on one page</Link>
 
             <Modal
                 open={active !== null}

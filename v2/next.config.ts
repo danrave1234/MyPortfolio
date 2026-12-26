@@ -3,6 +3,11 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   agentRules: false,
   devIndicators: false,
+  experimental: {
+    // The saved build cache kept an old globals.css after it changed, so new
+    // pages went live without their styles. Builds take seconds without it.
+    turbopackFileSystemCacheForBuild: false,
+  },
   async redirects() {
     return [
       {

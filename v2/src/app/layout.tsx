@@ -26,7 +26,7 @@ const instrumentSerif = Instrument_Serif({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f5f1e8",
+  themeColor: "#f6f8f7",
   colorScheme: "light",
   // Let the page paint under the notch / home indicator; components pad
   // themselves with env(safe-area-inset-*).

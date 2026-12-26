@@ -3,9 +3,9 @@ import { Manrope, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
-import { VisitorTest } from "@/components/VisitorTest";
+import { VisitRecorder } from "@/components/VisitRecorder";
 import { siteDescription, siteTitle, siteUrl } from "@/lib/site";
-import { Analytics } from "@vercel/analytics/next";
+import { canRecord } from "@/lib/stats";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const manrope = Manrope({
@@ -93,8 +93,7 @@ export default function RootLayout({
           <Footer />
         </div>
 
-        <VisitorTest />
-        <Analytics />
+        {canRecord && <VisitRecorder />}
         <SpeedInsights />
       </body>
     </html>

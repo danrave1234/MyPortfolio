@@ -75,7 +75,7 @@ export function Experience() {
 
                             {role.comparison ? (
                                 <div className="mt-3">
-                                    <AdaptiveDetails label={`${role.outcomes.length} more fixes`}>
+                                    <AdaptiveDetails label={`${role.outcomes.length} more changes`}>
                                         <Outcomes outcomes={role.outcomes} />
                                     </AdaptiveDetails>
                                 </div>

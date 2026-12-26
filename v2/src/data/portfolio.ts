@@ -814,8 +814,8 @@ export const testimonials: Testimonial[] = [
     },
 ];
 
-const moodleCommit = (hash: string) => ({
-    label: "See the code change",
+const moodleCommit = (kind: "feature" | "improvement" | "fix", hash: string) => ({
+    label: `See the code for this ${kind}`,
     href: `https://github.com/moodle/moodle/commit/${hash}`,
 });
 
@@ -825,7 +825,7 @@ export const experience: ExperienceRole[] = [
         company: moodle.name,
         companyUrl: moodle.url,
         period: "Oct 2026 — Present",
-        summary: "Schools, universities and companies run their online courses on Moodle. I fix problems people run into, write automatic checks so the same problem doesn’t come back, and review other developers’ changes.",
+        summary: "Schools, universities and companies run their online courses on Moodle. I build new features, fix problems people run into, and review other developers’ changes. I also write automatic checks so what works today keeps working.",
         proof: {
             label: "12 changes I wrote are in Moodle’s public code (December 2026)",
             href: "https://github.com/moodle/moodle/commits/main/?author=danrave1234",
@@ -845,27 +845,32 @@ export const experience: ExperienceRole[] = [
             },
             width: 816,
             height: 157,
-            proof: moodleCommit("837bab2dae3b761282e9bd0a4a3cb64e5a94388e"),
+            proof: moodleCommit("fix", "837bab2dae3b761282e9bd0a4a3cb64e5a94388e"),
         },
         outcomes: [
             {
+                title: "The start of a new forum page",
+                detail: "Moodle is building a new version of the page that lists forum discussions. I added the first part of the service it loads from, including the check of who may see the list.",
+                proof: moodleCommit("feature", "3d4e1d2a934db7ce693a975ce1dbf7e71047e5fd"),
+            },
+            {
                 title: "Keyboard users can see where they are",
                 detail: "Moving down a page with the Tab key could hide the selected item behind the bar at the bottom. The page now keeps it in view.",
-                proof: moodleCommit("5231daf70a74e89606077b5039e7a0effb24320f"),
+                proof: moodleCommit("fix", "5231daf70a74e89606077b5039e7a0effb24320f"),
             },
             {
                 title: "Fewer copies of people’s passwords",
                 detail: "When people sign in through their organisation’s own user directory, new Moodle sites no longer keep a copy of those passwords by default.",
-                proof: moodleCommit("d3edc8c107238075c1efd81a06a89eb729753649"),
+                proof: moodleCommit("improvement", "d3edc8c107238075c1efd81a06a89eb729753649"),
             },
             {
                 title: "Text messages use the right country code",
                 detail: "Sites sending texts through Amazon’s service had their country code replaced with 1. Local phone numbers now get the code the site chose.",
-                proof: moodleCommit("d13bb1bb4a957ea68babf96f823d7d8aff24580d"),
+                proof: moodleCommit("fix", "d13bb1bb4a957ea68babf96f823d7d8aff24580d"),
             },
         ],
         technical: [
-            "Fix Moodle core issues in PHP, JavaScript and SCSS, and prepare the patches for each supported release.",
+            "Build features and fix issues in Moodle core with PHP, JavaScript and SCSS, and prepare patches for the supported releases they belong in.",
             "Write PHPUnit and Behat regression tests that fail without the fix.",
             "Triage issues in Moodle Tracker and peer review other developers’ patches.",
             "Worked on WCAG 2.2 focus visibility and dark mode contrast in the Boost theme.",
@@ -949,9 +954,9 @@ export const services: Service[] = [
         ],
     },
     {
-        need: "Fixes to software people already use",
-        detail: "I find the cause, fix it, and test that it stays fixed.",
-        examples: [{ label: "Moodle fixes", href: "/#experience" }],
+        need: "Features and fixes for software you already use",
+        detail: "I add what’s missing, fix what’s broken, and test that it keeps working.",
+        examples: [{ label: "Moodle work", href: "/#experience" }],
     },
 ];
 

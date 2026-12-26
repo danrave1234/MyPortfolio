@@ -322,42 +322,29 @@ span.disclosure-label { color: var(--accent-ink); font-size: 0.875rem; }
   border-top: 1px solid var(--line);
 }
 
-.visitor-test {
-  position: fixed;
-  z-index: 30;
-  right: max(0.75rem, env(safe-area-inset-right, 0px));
-  bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
-  width: min(26rem, calc(100vw - 1.5rem));
-  max-height: 60vh;
-  overflow-y: auto;
-  padding: 1rem;
+.stats-bar { height: 0.75rem; border-radius: 0 4px 4px 0; background: var(--accent); }
+
+.stats-days { display: flex; align-items: flex-end; gap: 2px; height: 9rem; border-bottom: 1px solid var(--line-strong); }
+.stats-day { position: relative; display: flex; flex: 1 1 0; align-items: flex-end; justify-content: center; height: 100%; min-width: 2px; }
+.stats-day > span { width: 100%; max-width: 1.5rem; border-radius: 4px 4px 0 0; background: var(--accent); }
+.stats-day:hover, .stats-day:focus-visible { background: var(--surface-hi); }
+.stats-day::after {
+  position: absolute;
+  z-index: 1;
+  bottom: 100%;
+  left: 50%;
+  display: none;
+  padding: 0.25rem 0.5rem;
   background: var(--foreground);
   color: var(--surface);
-  font-size: 0.9rem;
-  line-height: 1.5;
+  content: attr(data-tip);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  transform: translateX(-50%);
 }
-
-.test-button {
-  min-height: 2.75rem;
-  padding: 0.4rem 0.9rem;
-  border: 1px solid currentColor;
-  font-size: 0.9rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-.test-button-main { border-color: var(--accent-ink); background: var(--accent-ink); color: var(--surface); }
-.visitor-test .test-button-main { border-color: var(--surface); background: var(--surface); color: var(--foreground); }
-.visitor-test :focus-visible { outline-color: var(--surface); }
-
-.test-answer {
-  display: block;
-  width: 100%;
-  margin-top: 0.4rem;
-  padding: 0.6rem 0.75rem;
-  border: 1px solid var(--ink-dim);
-  background: white;
-  font-weight: 400;
-}
+.stats-day:hover::after, .stats-day:focus-visible::after { display: block; }
+.stats-day:first-child::after { left: 0; transform: none; }
+.stats-day:last-child::after { right: 0; left: auto; transform: none; }
 
 .work-grid {
   display: grid;

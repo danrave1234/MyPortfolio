@@ -63,7 +63,7 @@ export function Projects() {
 
     return (
         <Section id="projects">
-            <SectionHeader title="Selected work" />
+            <SectionHeader title="Projects" lead="Products I built myself, for clients or with a team." />
 
             <div className="work-grid">
                 {featuredProjects.map((project, index) => (
@@ -73,9 +73,8 @@ export function Projects() {
 
             <details className="work-more">
                 <summary>
-                    <span className="work-more-closed">Read more</span>
-                    <span className="work-more-open">Show fewer</span>
-                    <span className="editorial-meta">{moreProjects.length} projects</span>
+                    <span className="work-more-closed">Show {moreProjects.length} more projects</span>
+                    <span className="work-more-open">Show fewer projects</span>
                     <ChevronDown aria-hidden className="h-5 w-5" />
                 </summary>
                 <div className="work-grid">

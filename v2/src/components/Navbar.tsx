@@ -7,8 +7,9 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { resumePath } from "@/lib/site";
 
 const sections = [
-    { id: "projects", label: "Work" },
     { id: "experience", label: "Experience" },
+    { id: "services", label: "Services" },
+    { id: "projects", label: "Projects" },
     { id: "about", label: "About" },
     { id: "capabilities", label: "Skills" },
     { id: "achievements", label: "Awards" },

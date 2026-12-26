@@ -1,6 +1,5 @@
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { testimonials } from "@/data/portfolio";
-import { hayahai } from "@/lib/site";
 import { AdaptiveDetails } from "@/components/ui/AdaptiveDetails";
 import Link from "next/link";
 
@@ -12,36 +11,31 @@ export function About() {
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-14">
                 <div className="text-body space-y-5 text-muted">
                     <p>
-                        I&apos;m an Information Technology graduate from Cebu Institute of
-                        Technology University and a software developer consultant at{" "}
-                        <a href={hayahai.url} className="text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">
-                            {hayahai.name}
-                        </a>
-                        . I work on the booking pages passengers use to reserve ferry trips
-                        and the tools port staff use to issue tickets.
+                        I graduated in Information Technology from Cebu Institute of
+                        Technology University in 2026. I joined Hayahai Solutions as an
+                        intern that January, stayed on as a consultant, and began
+                        working on Moodle in October.
                     </p>
                     <p>
-                        At Moodle HQ, I fix bugs in Moodle core and write regression tests.
-                        My current projects include{" "}
+                        In my own time I build apps. The current ones are{" "}
                         <Link href="/work/daanvia" className="text-accent underline underline-offset-4">Daanvia</Link>,
-                        an offline motorcycle navigation app, and{" "}
+                        a motorcycle navigation app that works offline, and{" "}
                         <Link href="/work/paytsek" className="text-accent underline underline-offset-4">PayTsek</Link>,
-                        which helps sellers match QR payment screenshots with payment notifications.
+                        which helps sellers check QR payments.
                     </p>
                 </div>
 
                 <dl className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,max(8rem,35%)),1fr))] gap-3 self-start sm:gap-4">
                     {[
-                        { k: "Education", v: "BS Information Technology" },
-                        { k: "PromptQuest 2025", v: "Champion" },
-                        { k: "Capstone", v: "Top 12 of 60+" },
-                        { k: "Consulting at", v: hayahai.name },
+                        { k: "Degree", v: "BS Information Technology, 2026" },
+                        { k: "Coding competition", v: "PromptQuest 2025 champion" },
+                        { k: "University final project", v: "Top 12 of more than 60" },
                     ].map((stat) => (
                         <div
                             key={stat.k}
                             className="border-t border-line py-3"
                         >
-                            <dt className="text-xs uppercase tracking-wide text-dim">
+                            <dt className="text-sm text-dim">
                                 {stat.k}
                             </dt>
                             <dd className="mt-1.5 font-semibold text-foreground">{stat.v}</dd>
@@ -51,9 +45,8 @@ export function About() {
             </div>
 
             <div className="mt-6 border-t border-line-strong md:mt-16">
-                <AdaptiveDetails label="Testimonials" heading>
-
-                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+                <AdaptiveDetails label="What people I’ve worked with say" note="A client and a university adviser" heading>
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                         {testimonials.map((t) => (
                             <figure
                                 key={t.name}

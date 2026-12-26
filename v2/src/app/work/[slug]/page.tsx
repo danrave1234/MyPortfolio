@@ -50,7 +50,7 @@ export default async function ProjectPage({ params }: Props) {
         <article className="content-section mx-auto max-w-6xl">
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(caseStudy).replaceAll("<", "\\u003c") }} />
             <Link href="/#projects" className="editorial-link mb-2">
-                <ArrowLeft aria-hidden className="h-4 w-4" /> Selected work
+                <ArrowLeft aria-hidden className="h-4 w-4" /> All projects
             </Link>
             <ProjectDetails project={project} standalone />
             {related && (

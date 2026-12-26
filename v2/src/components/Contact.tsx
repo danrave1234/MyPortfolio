@@ -1,10 +1,11 @@
 import { ArrowUpRight } from "lucide-react";
 import { Section } from "@/components/ui/Section";
-import { contactEmail, resumePath } from "@/lib/site";
+import { contactEmail, messengerUrl, resumePath } from "@/lib/site";
 
 const links = [
-    { label: "GitHub", href: "https://github.com/danrave1234" },
+    { label: "Message me on Messenger", href: messengerUrl },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/danravekeh/" },
+    { label: "GitHub", href: "https://github.com/danrave1234" },
     { label: "Facebook", href: "https://facebook.com/ez.danrave" },
 ];
 
@@ -13,7 +14,8 @@ export function Contact() {
         <Section id="contact" className="contact-section">
             <h2 className="text-heading">Get in touch</h2>
             <p className="text-body mt-4 max-w-lg text-muted">
-                Have a freelance project in mind? Send me the scope and deadline at
+                Tell me what you need in a sentence or two. You don’t have to know the
+                technical words.
             </p>
             <a href={`mailto:${contactEmail}`} className="contact-email">
                 {contactEmail} <ArrowUpRight aria-hidden className="h-6 w-6 shrink-0" />
@@ -26,7 +28,7 @@ export function Contact() {
                         </a>
                     </li>
                 ))}
-                <li><a href={resumePath} download className="editorial-link">Download résumé</a></li>
+                <li><a href={resumePath} download className="editorial-link">Download résumé (PDF)</a></li>
             </ul>
         </Section>
     );

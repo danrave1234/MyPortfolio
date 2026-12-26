@@ -3,6 +3,7 @@ import { Manrope, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
+import { VisitorTest } from "@/components/VisitorTest";
 import { siteDescription, siteTitle, siteUrl } from "@/lib/site";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -92,6 +93,7 @@ export default function RootLayout({
           <Footer />
         </div>
 
+        <VisitorTest />
         <Analytics />
         <SpeedInsights />
       </body>

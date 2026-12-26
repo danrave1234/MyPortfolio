@@ -58,13 +58,40 @@ export interface Testimonial {
     relationship?: string;
 }
 
+export interface ProofLink {
+    label: string;
+    href: string;
+}
+
 export interface ExperienceRole {
     title: string;
     company: string;
+    companyUrl?: string;
     period: string;
-    mode?: string;
-    highlights: string[];
-    tech?: string[];
+    /** Work arrangement or an earlier title at the same company. */
+    notes?: string[];
+    /** Who uses the product and what I do on it, for readers who don't code. */
+    summary: string;
+    proof?: ProofLink;
+    /** One change shown as two screenshots of the same screen. */
+    comparison?: {
+        title: string;
+        detail: string;
+        before: { image: string; alt: string; caption: string };
+        after: { image: string; alt: string; caption: string };
+        width: number;
+        height: number;
+        proof: ProofLink;
+    };
+    outcomes: { title: string; detail: string; proof?: ProofLink }[];
+    technical: string[];
+    tech: string[];
+}
+
+export interface Service {
+    need: string;
+    detail: string;
+    examples: ProofLink[];
 }
 
 export interface Certification {

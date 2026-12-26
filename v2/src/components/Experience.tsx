@@ -1,78 +1,94 @@
+import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 import { Section, SectionHeader } from "@/components/ui/Section";
-import { experience } from "@/data/portfolio";
 import { AdaptiveDetails } from "@/components/ui/AdaptiveDetails";
+import { experience } from "@/data/portfolio";
+import type { ExperienceRole, ProofLink } from "@/types";
+
+function Proof({ label, href, context }: ProofLink & { context?: string }) {
+    const external = href.startsWith("http");
+    return (
+        <a href={href} className="editorial-link" {...(external && { target: "_blank", rel: "noopener noreferrer" })}>
+            <span>{label}{context && <span className="sr-only">: {context}</span>}</span>
+            {external && <ArrowUpRight aria-hidden className="h-4 w-4 shrink-0" />}
+        </a>
+    );
+}
+
+function Comparison({ comparison }: { comparison: NonNullable<ExperienceRole["comparison"]> }) {
+    const { title, detail, before, after, width, height, proof } = comparison;
+    return (
+        <div className="role-comparison">
+            <h4 className="text-lg font-bold text-foreground">{title}</h4>
+            <p className="mt-1 max-w-[65ch] text-muted">{detail}</p>
+            <div className="mt-4 grid gap-4">
+                {[before, after].map(({ image, alt, caption }) => (
+                    <figure key={image}>
+                        <Image src={image} alt={alt} width={width} height={height} unoptimized className="comparison-image" />
+                        <figcaption className="mt-1.5 text-sm font-semibold text-foreground">{caption}</figcaption>
+                    </figure>
+                ))}
+            </div>
+            <Proof {...proof} context={title} />
+        </div>
+    );
+}
+
+function Outcomes({ outcomes }: { outcomes: ExperienceRole["outcomes"] }) {
+    return (
+        <ul className="role-outcomes">
+            {outcomes.map(({ title, detail, proof }) => (
+                <li key={title}>
+                    <h4 className="font-bold text-foreground">{title}</h4>
+                    <p className="mt-1 text-[0.95rem] leading-relaxed text-muted">{detail}</p>
+                    {proof && <Proof {...proof} context={title} />}
+                </li>
+            ))}
+        </ul>
+    );
+}
 
 export function Experience() {
     return (
         <Section id="experience">
             <SectionHeader
-                title="Experience"
+                title="What I do at work"
+                lead="My jobs, and what changed for the people who use the software. Open the technical details if you write code."
             />
 
-            <aside aria-labelledby="current-work" className="mb-8 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-l-2 border-accent bg-surface px-4 py-3 sm:mb-10">
-                <p className="text-sm font-semibold text-accent">Current work</p>
-                <h3 id="current-work" className="text-xl font-bold text-foreground">Moodle platform team</h3>
-            </aside>
-
-            <ol className="relative space-y-8 sm:space-y-10">
+            <ol>
                 {experience.map((role) => (
-                    <li
-                        key={`${role.company}-${role.title}`}
-                        // The timeline rail is drawn with a left border rather than
-                        // absolutely positioned dots, so it can never drift out of
-                        // alignment as the text reflows on narrow screens.
-                        className="relative border-l border-line pl-6 sm:pl-8"
-                    >
-                        <span
-                            aria-hidden
-                            className="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-background bg-accent"
-                        />
-
-                        <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-                            <h3 className="text-lg font-semibold text-foreground">
-                                {role.title}
+                    <li key={`${role.company}-${role.title}`} className="role-entry">
+                        <div className="role-heading">
+                            <h3 className="role-company">
+                                {role.companyUrl ? <a href={role.companyUrl}>{role.company}</a> : role.company}
                             </h3>
-                            <span className="shrink-0 font-mono text-xs text-dim">
-                                {role.period}
-                            </span>
+                            <p className="mt-2 font-semibold text-foreground">{role.title}</p>
+                            <p className="text-sm text-muted">{role.period}</p>
+                            {role.notes?.map((note) => <p key={note} className="text-sm text-muted">{note}</p>)}
                         </div>
 
-                        <p className="mt-1 text-sm text-accent">
-                            {role.company}
-                            {role.mode && (
-                                <span className="text-dim"> · {role.mode}</span>
-                            )}
-                        </p>
+                        <div className="min-w-0">
+                            <p className="role-summary">{role.summary}</p>
+                            {role.proof && <Proof {...role.proof} />}
+                            {role.comparison && <Comparison comparison={role.comparison} />}
 
-                        <AdaptiveDetails label="Responsibilities and tools">
-                            <ul className="space-y-2">
-                                {role.highlights.map((h) => (
-                                    <li
-                                        key={h}
-                                        className="flex items-start gap-2.5 text-sm leading-relaxed text-muted"
-                                    >
-                                        <span
-                                            aria-hidden
-                                            className="mt-[0.5rem] h-1 w-1 shrink-0 rounded-full bg-accent/70"
-                                        />
-                                        <span className="min-w-0">{h}</span>
-                                    </li>
-                                ))}
-                            </ul>
+                            {role.comparison ? (
+                                <div className="mt-3">
+                                    <AdaptiveDetails label={`${role.outcomes.length} more fixes`}>
+                                        <Outcomes outcomes={role.outcomes} />
+                                    </AdaptiveDetails>
+                                </div>
+                            ) : <Outcomes outcomes={role.outcomes} />}
 
-                            {role.tech && (
-                                <ul className="mt-4 flex flex-wrap gap-1.5">
-                                    {role.tech.map((t) => (
-                                        <li
-                                            key={t}
-                                            className="border border-line px-2 py-1 font-mono text-xs text-muted"
-                                        >
-                                            {t}
-                                        </li>
-                                    ))}
-                                </ul>
-                            )}
-                        </AdaptiveDetails>
+                            <div className="mt-4 border-t border-line">
+                                <AdaptiveDetails label="Technical details" note={role.tech.join(", ")} wideOpen={false}>
+                                    <ul className="max-w-[70ch] list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted">
+                                        {role.technical.map((item) => <li key={item}>{item}</li>)}
+                                    </ul>
+                                </AdaptiveDetails>
+                            </div>
+                        </div>
                     </li>
                 ))}
             </ol>

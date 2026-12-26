@@ -40,14 +40,6 @@ export function ProjectDetails({ project, standalone = false }: { project: Proje
             <div className="space-y-7">
                 {project.impact && <p className="font-medium text-accent">{project.impact}</p>}
 
-                {project.responsibilities?.length ? (
-                    <Block heading={blockHeading} title="My role">
-                        <ul className="list-disc space-y-1.5 pl-5 text-sm text-muted">
-                            {project.responsibilities.map((task) => <li key={task}>{task}</li>)}
-                        </ul>
-                    </Block>
-                ) : null}
-
                 {project.problemSolved && (
                     <Block heading={blockHeading} title="Problem solved">
                         <p className="text-sm leading-relaxed text-muted">
@@ -55,6 +47,14 @@ export function ProjectDetails({ project, standalone = false }: { project: Proje
                         </p>
                     </Block>
                 )}
+
+                {project.responsibilities?.length ? (
+                    <Block heading={blockHeading} title="My role">
+                        <ul className="list-disc space-y-1.5 pl-5 text-sm text-muted">
+                            {project.responsibilities.map((task) => <li key={task}>{task}</li>)}
+                        </ul>
+                    </Block>
+                ) : null}
 
                 <Block heading={blockHeading} title="Key features">
                     <ul className="space-y-2">

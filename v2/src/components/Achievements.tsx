@@ -87,7 +87,7 @@ export function Achievements() {
                 credentials, not stories, and this keeps the section short on a
                 phone. */}
             <div className="mt-5 border-t border-line-strong md:mt-12">
-                <AdaptiveDetails label="Certifications" heading>
+                <AdaptiveDetails label="Certifications" note={`${certifications.length} from AWS Academy, Anthropic, TESDA and others`} heading wideOpen={false}>
                     <ul className="mt-4 divide-y divide-[var(--line)] rounded-2xl border border-line bg-surface/40">
                         {certifications.map((cert) => (
                             <li

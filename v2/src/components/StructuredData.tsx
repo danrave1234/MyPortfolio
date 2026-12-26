@@ -21,11 +21,7 @@ export function StructuredData() {
                 addressLocality: "Cebu City",
                 addressCountry: "PH",
             },
-            worksFor: {
-                "@type": "Organization",
-                name: hayahai.name,
-                url: hayahai.url,
-            },
+            worksFor: { "@type": "Organization", ...hayahai },
             alumniOf: {
                 "@type": "CollegeOrUniversity",
                 name: "Cebu Institute of Technology University",

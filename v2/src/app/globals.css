@@ -200,6 +200,21 @@ img, svg, video, canvas { max-width: 100%; }
   line-height: 1.45;
 }
 
+.hero-now {
+  max-width: 50ch;
+  margin-top: 0.9rem;
+  color: var(--ink-muted);
+  line-height: 1.6;
+}
+
+.hero-actions a:first-child {
+  background: var(--accent-ink);
+  color: var(--surface);
+  padding-inline: 0.9rem;
+  text-decoration: none;
+}
+.hero-actions a:first-child:hover { background: var(--foreground); }
+
 .hero-profile {
   grid-area: portrait;
   display: flex;
@@ -220,17 +235,20 @@ img, svg, video, canvas { max-width: 100%; }
 
 .hero-profile figcaption { flex: 1 1 8rem; }
 
-.disclosure-label {
+.disclosure-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
   min-height: 3rem;
-  color: var(--foreground);
-  font-weight: 650;
+  padding: 0.6rem 2rem 0.6rem 0;
+  position: relative;
 }
+.disclosure-label { color: var(--foreground); font-weight: 650; }
 span.disclosure-label { color: var(--accent-ink); font-size: 0.875rem; }
-.disclosure-chevron { flex: none; width: 1rem; height: 1rem; color: var(--accent); }
+.disclosure-note { color: var(--ink-muted); font-size: 0.875rem; }
+.adaptive-details[open] .disclosure-note { display: none; }
+.disclosure-chevron { position: absolute; right: 0; top: 1.05rem; width: 1rem; height: 1rem; color: var(--accent); }
 .adaptive-details[open] > summary .disclosure-chevron { transform: rotate(180deg); }
 .disclosure-body { padding-bottom: 1rem; }
 
@@ -249,6 +267,97 @@ span.disclosure-label { color: var(--accent-ink); font-size: 0.875rem; }
 
 .editorial-link:hover { text-decoration-color: currentColor; }
 
+
+.role-entry {
+  display: grid;
+  gap: 1rem 3rem;
+  padding-block: clamp(1.5rem, 3.5vw, 2.75rem);
+  border-top: 1px solid var(--line-strong);
+}
+.role-entry:last-child { padding-bottom: 0; }
+
+.role-company {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(1.9rem, 1.6rem + 1vw, 2.5rem);
+  line-height: 1.05;
+}
+.role-company a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
+
+.role-summary {
+  max-width: 62ch;
+  font-size: clamp(1.05rem, 0.98rem + 0.35vw, 1.25rem);
+  line-height: 1.55;
+}
+
+.role-comparison {
+  margin-top: 1.25rem;
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  background: var(--accent-soft);
+}
+
+/* The bar's right end carries the point, so narrow screens crop from the left. */
+.comparison-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 440 / 157;
+  object-fit: cover;
+  object-position: right;
+  border: 1px solid var(--line-strong);
+}
+
+.role-outcomes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.35rem 2rem;
+  margin-top: 1.5rem;
+}
+
+.role-outcomes:has(> :nth-child(4):last-child) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+.disclosure-body .role-outcomes { margin-top: 0.25rem; }
+
+.service-row {
+  display: grid;
+  gap: 0.25rem 2rem;
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+
+.visitor-test {
+  position: fixed;
+  z-index: 30;
+  right: max(0.75rem, env(safe-area-inset-right, 0px));
+  bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+  width: min(26rem, calc(100vw - 1.5rem));
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 1rem;
+  background: var(--foreground);
+  color: var(--surface);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.test-button {
+  min-height: 2.75rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid currentColor;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.test-button-main { border-color: var(--accent-ink); background: var(--accent-ink); color: var(--surface); }
+.visitor-test .test-button-main { border-color: var(--surface); background: var(--surface); color: var(--foreground); }
+.visitor-test :focus-visible { outline-color: var(--surface); }
+
+.test-answer {
+  display: block;
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--ink-dim);
+  background: white;
+  font-weight: 400;
+}
 
 .work-grid {
   display: grid;
@@ -324,7 +433,13 @@ span.disclosure-label { color: var(--accent-ink); font-size: 0.875rem; }
 .work-entry:hover .work-details { text-decoration-color: currentColor; }
 .work-entry:focus-within { outline: 2px solid var(--accent); outline-offset: 4px; }
 
+@media (min-width: 40rem) {
+  .comparison-image { aspect-ratio: auto; }
+}
+
 @media (min-width: 48rem) {
+  .role-entry { grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); }
+  .service-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr); align-items: baseline; }
   .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   .work-entry-lead {
@@ -461,14 +576,13 @@ span.disclosure-label { color: var(--accent-ink); font-size: 0.875rem; }
   .hero-profile { display: block; border: 0; padding: 0; }
   .hero-profile figcaption { display: none; }
   .hero-portrait { width: clamp(2.9rem, 14vw, 4rem); }
-  .hero-copy { max-width: 44ch; font-size: 1rem; line-height: 1.5; }
+  .hero-copy { max-width: 44ch; font-size: 1.12rem; line-height: 1.45; }
+  .hero-now { margin-top: 0.6rem; font-size: 0.95rem; }
   .hero-actions { margin-top: 0.75rem; gap: 0.25rem 1.2rem; }
-  .hero-actions a:first-child {
-    background: var(--accent-ink);
-    color: var(--surface);
-    padding-inline: 0.8rem;
-    text-decoration: none;
-  }
+
+  .role-outcomes { gap: 1.1rem; margin-top: 1.1rem; }
+  .service-row { padding-block: 0.9rem 0.4rem; gap: 0.15rem; }
+  #capabilities .disclosure-note { display: none; }
 
   .work-grid { gap: 0; }
   .work-entry-lead .work-caption { padding-block: 0.5rem 0.9rem; }
